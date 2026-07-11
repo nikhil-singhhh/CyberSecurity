@@ -1,22 +1,45 @@
 print("CAESAR CIPHER")
 
-message = input("Enter Message: ")
-shift = int(input("Enter Shift Value: "))
+print("1. Encrypt")
+print("2. Decrypt")
 
-encrypted = ""
+choice = input("Enter Choice : ")
 
-for char in message:
+message = input("Enter Message : ")
+shift = int(input("Enter Shift Value : "))
 
-    if char.isupper():
+result = ""
 
-        encrypted += chr((ord(char) - 65 + shift) % 26 + 65)
+if choice == "1":
 
-    elif char.islower():
+    for char in message:
 
-        encrypted += chr((ord(char) - 97 + shift) % 26 + 97)
+        if char.isupper():
+            result += chr((ord(char) - 65 + shift) % 26 + 65)
 
-    else:
+        elif char.islower():
+            result += chr((ord(char) - 97 + shift) % 26 + 97)
 
-        encrypted += char
+        else:
+            result += char
 
-print("\nEncrypted Message :", encrypted)
+    print("\nEncrypted Message :", result)
+
+elif choice == "2":
+
+    for char in message:
+
+        if char.isupper():
+            result += chr((ord(char) - 65 - shift) % 26 + 65)
+
+        elif char.islower():
+            result += chr((ord(char) - 97 - shift) % 26 + 97)
+
+        else:
+            result += char
+
+    print("\nDecrypted Message :", result)
+
+else:
+
+    print("Invalid Choice")
